@@ -17,12 +17,12 @@ usando **GitOps**: vocês só dão `git push` — ninguém roda `kubectl`.
 
 | | |
 |---|---|
-| **Tela (pública)** | **https://academy.gowsolucoes.dev/pecas/** |
+| **Tela (pública)** | **https://garage.gowsolucoes.dev/pecas/** |
 | Tela (rede do escritório) | http://garage.172.17.1.45.nip.io/pecas/ |
-| API | `https://academy.gowsolucoes.dev/pecas/api/...` |
-| Swagger | https://academy.gowsolucoes.dev/pecas/swagger |
+| API | `https://garage.gowsolucoes.dev/pecas/api/...` |
+| Swagger | https://garage.gowsolucoes.dev/pecas/swagger |
 | Endereço **interno** (outros módulos chamam) | `http://gow-garage-pecas-api.pecas.svc` |
-| Login no portal | https://academy.gowsolucoes.dev/ — usuário `grupo1` |
+| Login no portal | https://garage.gowsolucoes.dev/ — usuário `grupo1` |
 | Argo CD (só escritório) | http://argocd.172.17.1.45.nip.io — usuário `pecas` |
 | Grafana (só escritório) | http://grafana.172.17.1.45.nip.io — sem login (somente leitura) |
 
@@ -56,7 +56,7 @@ Senhas: com a organização (papel ou mensagem direta).
   - [ ] descomentar `deployment.yaml` e `service.yaml` em `k8s/kustomization.yaml`;
   - [ ] `git add -A && git commit -m "primeiro deploy" && git push`;
   - [ ] Argo CD: Application **`pecas`** fica *Synced* e *Healthy* (até ~3 min);
-  - [ ] abrir **https://academy.gowsolucoes.dev/pecas/** — aparece "Módulo pecas" com as tabelas do banco.
+  - [ ] abrir **https://garage.gowsolucoes.dev/pecas/** — aparece "Módulo pecas" com as tabelas do banco.
 - [ ] **3. Código** — trocar `src/Api/Exemplo/` e `frontend/` pelo módulo de vocês.
       Cada push na `main` gera imagem nova e o Argo CD atualiza sozinho.
 - [ ] **4. Bônus Kubernetes** — escalar réplicas pelo Git; quebrar o deploy de propósito
