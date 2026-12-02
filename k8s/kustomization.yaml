@@ -16,4 +16,4 @@ resources:
 images:
   - name: app
     newName: ghcr.io/gow-garage/gow-garage-pecas
-    newTag: a23ae27432ff858e9d366b8ce8959cfad4443add
+    newTag: 50922d834ab81e54b3aead9a2b771c81747fd3b9
