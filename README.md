@@ -21,7 +21,7 @@ usando **GitOps**: vocês só dão `git push` — ninguém roda `kubectl`.
 | Tela (rede do escritório) | http://garage.172.17.1.45.nip.io/pecas/ |
 | API | `https://academy.gowsolucoes.dev/pecas/api/...` |
 | Swagger | https://academy.gowsolucoes.dev/pecas/swagger |
-| Endereço **interno** (outros módulos chamam) | `http://api.pecas.svc` |
+| Endereço **interno** (outros módulos chamam) | `http://gow-garage-pecas-api.pecas.svc` |
 | Login no portal | https://academy.gowsolucoes.dev/ — usuário `grupo1` |
 | Argo CD (só escritório) | http://argocd.172.17.1.45.nip.io — usuário `pecas` |
 | Grafana (só escritório) | http://grafana.172.17.1.45.nip.io — sem login (somente leitura) |
@@ -39,7 +39,7 @@ Senhas: com a organização (papel ou mensagem direta).
                           ▼
                  Argo CD (no cluster) lê k8s/ e aplica no namespace "pecas"
                           ▼
- navegador ─► Traefik ─► Ingress /pecas ─► Service "api" :80 ─► pods :8080
+ navegador ─► Traefik ─► Ingress /pecas ─► Service "gow-garage-pecas-api" :80 ─► pods :8080
                 │                                                  │
                 └─ remove o prefixo /pecas                     ├─ valida o login (JWT do portal)
                                                                    └─ banco Postgres "db" (só de vocês)

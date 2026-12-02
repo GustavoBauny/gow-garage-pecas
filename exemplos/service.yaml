@@ -1,6 +1,6 @@
 # =============================================================================
-# GABARITO — Service "api": o Ingress (k8s/ingress.yaml) e os outros módulos
-# (http://api.pecas.svc) chegam nos pods por aqui.
+# GABARITO — Service "gow-garage-pecas-api": o Ingress (k8s/ingress.yaml) e os outros módulos
+# (http://gow-garage-pecas-api.pecas.svc) chegam nos pods por aqui.
 # =============================================================================
 apiVersion: v1
 kind: Service
