@@ -1,1 +1,46 @@
 /* CSS do módulo (o visual base vem da gow-garage-ui: classes gg-*) */
+
+/* .gg-btn/.gg-badge definem display e venceriam o atributo hidden */
+[hidden] {
+  display: none !important;
+}
+
+.filtros {
+  margin: 20px 0;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.opcao input {
+  width: auto;
+  margin: 0;
+}
+
+td code {
+  white-space: nowrap;
+}
+
+#editor {
+  margin-bottom: 20px;
+}
+
+/* destaque da linha com estoque abaixo do mínimo */
+tr.estoque-baixo td {
+  background: var(--gg-alerta-claro);
+}
+
+td.acoes {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.paginacao {
+  margin-top: 16px;
+}

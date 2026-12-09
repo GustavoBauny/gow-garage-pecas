@@ -9,6 +9,7 @@
 // (ver GOW-GARAGE.md). Todo endpoint em /api/... já exige token.
 // =============================================================================
 using Api.Exemplo;
+using Api.Pecas;
 using Api.Plataforma;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,7 +21,10 @@ builder.AddPlataformaGowGarage();
 var app = builder.Build();
 app.UsePlataformaGowGarage();
 
-// Endpoints do módulo (troquem o exemplo pelos de vocês)
+// Endpoints do módulo (Pecas/PecasEndpoints.cs)
+app.MapPecas();
+
+// /api/exemplo continua: os outros módulos testam a integração com /api/exemplo/chamar/pecas
 app.MapExemplo();
 
 app.Run();
