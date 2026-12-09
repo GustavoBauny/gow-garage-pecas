@@ -3,27 +3,120 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gow Garage — pecas</title>
+    <title>Gow Garage — Peças</title>
   </head>
   <body>
-    <!-- O shell (cabeçalho, menu, usuário, sair) vem da lib gow-garage-ui.
-         Coloquem as telas do módulo DENTRO dele. -->
-    <gow-garage-shell modulo="pecas">
-      <h1 class="gg-titulo">Módulo pecas</h1>
-      <p class="gg-subtitulo">Página de exemplo — troquem pelas telas do GOW-GARAGE.md.</p>
-
-      <div class="gg-grid">
-        <div class="gg-card">
-          <h3 class="gg-card-titulo">Usuário logado</h3>
-          <p id="usuario" class="gg-texto-suave">...</p>
+    <!-- O shell (cabeçalho, menu, usuário, sair) vem da lib gow-garage-ui. -->
+    <gow-garage-shell modulo="pecas" titulo="Peças">
+      <div class="gg-barra">
+        <div>
+          <h1 class="gg-titulo">Peças</h1>
+          <p class="gg-subtitulo">Estoque e em quais veículos cada peça serve</p>
         </div>
-        <div class="gg-card">
-          <h3 class="gg-card-titulo">Tabelas do banco (GET api/exemplo)</h3>
-          <div id="tabelas" class="gg-carregando">carregando...</div>
-        </div>
+        <span class="gg-espaco"></span>
+        <button id="nova" class="gg-btn gg-btn-primario" hidden>Nova peça</button>
       </div>
 
-      <div id="erro"></div>
+      <!-- Cadastro / edição (aparece ao clicar em "Nova peça" ou "Editar") -->
+      <section id="editor" class="gg-card gg-card-destaque" hidden>
+        <h3 id="editor-titulo" class="gg-card-titulo">Nova peça</h3>
+        <form id="form-peca" class="gg-form" novalidate>
+          <div class="gg-campo" data-campo="codigo">
+            <label for="f-codigo">Código</label>
+            <input id="f-codigo" name="codigo" placeholder="FLT-OLEO-0001" />
+            <small></small>
+          </div>
+          <div class="gg-campo" data-campo="nome">
+            <label for="f-nome">Nome</label>
+            <input id="f-nome" name="nome" />
+            <small></small>
+          </div>
+          <div class="gg-campo" data-campo="categoria">
+            <label for="f-categoria">Categoria</label>
+            <input id="f-categoria" name="categoria" list="lista-categorias" />
+            <datalist id="lista-categorias"></datalist>
+            <small></small>
+          </div>
+          <div class="gg-campo" data-campo="marca">
+            <label for="f-marca">Marca</label>
+            <input id="f-marca" name="marca" />
+            <small></small>
+          </div>
+          <div class="gg-campo" data-campo="precoCusto">
+            <label for="f-precoCusto">Preço de custo (R$)</label>
+            <input id="f-precoCusto" name="precoCusto" type="number" min="0" step="0.01" />
+            <small></small>
+          </div>
+          <div class="gg-campo" data-campo="precoVenda">
+            <label for="f-precoVenda">Preço de venda (R$)</label>
+            <input id="f-precoVenda" name="precoVenda" type="number" min="0" step="0.01" />
+            <small></small>
+          </div>
+          <div class="gg-campo" data-campo="quantidade">
+            <label for="f-quantidade">Quantidade em estoque</label>
+            <input id="f-quantidade" name="quantidade" type="number" min="0" step="1" />
+            <small></small>
+          </div>
+          <div class="gg-campo" data-campo="estoqueMinimo">
+            <label for="f-estoqueMinimo">Estoque mínimo</label>
+            <input id="f-estoqueMinimo" name="estoqueMinimo" type="number" min="0" step="1" />
+            <small></small>
+          </div>
+          <div id="compativeis" class="gg-largo"></div>
+          <div id="erro-form" class="gg-largo"></div>
+          <div class="gg-acoes">
+            <button type="button" id="cancelar" class="gg-btn gg-btn-secundario">Cancelar</button>
+            <button type="submit" id="salvar" class="gg-btn gg-btn-primario">Salvar</button>
+          </div>
+        </form>
+      </section>
+
+      <form id="filtros" class="gg-form filtros">
+        <div class="gg-campo">
+          <label for="veiculo">Veículo</label>
+          <select id="veiculo"><option value="">Todos os veículos</option></select>
+        </div>
+        <div class="gg-campo">
+          <label for="busca">Busca (nome ou código)</label>
+          <input id="busca" type="search" placeholder="ex.: filtro de óleo" />
+        </div>
+        <div class="gg-campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria"><option value="">Todas</option></select>
+        </div>
+        <div class="gg-campo">
+          <span class="gg-rotulo">Estoque</span>
+          <label class="opcao"><input id="so-baixo" type="checkbox" /> só estoque baixo <span id="qtd-baixo" class="gg-badge gg-badge-alerta" hidden></span></label>
+        </div>
+      </form>
+
+      <div id="mensagem"></div>
+
+      <div class="gg-tabela-rolagem">
+        <table class="gg-tabela">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Marca</th>
+              <th class="gg-num">Preço</th>
+              <th class="gg-num">Estoque</th>
+              <th class="acoes-col"></th>
+            </tr>
+          </thead>
+          <tbody id="linhas">
+            <tr><td colspan="7" class="gg-carregando">carregando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gg-barra paginacao">
+        <span id="resumo" class="gg-texto-suave"></span>
+        <span class="gg-espaco"></span>
+        <button id="anterior" class="gg-btn gg-btn-secundario gg-btn-pequeno">Anterior</button>
+        <button id="proxima" class="gg-btn gg-btn-secundario gg-btn-pequeno">Próxima</button>
+      </div>
     </gow-garage-shell>
     <script type="module" src="./src/main.js"></script>
   </body>
