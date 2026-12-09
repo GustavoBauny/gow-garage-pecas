@@ -10,7 +10,8 @@
 // =============================================================================
 using Api.Exemplo;
 using Api.Integracao;
-using Api.Plataforma;
+using Api.Pecas;
+
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddPlataformaGowGarage();
@@ -21,7 +22,10 @@ builder.AddPlataformaGowGarage();
 var app = builder.Build();
 app.UsePlataformaGowGarage();
 
-// Endpoints do módulo (troquem o exemplo pelos de vocês)
+// Endpoints do módulo (Pecas/PecasEndpoints.cs)
+app.MapPecas();
+
+// /api/exemplo continua: os outros módulos testam a integração com /api/exemplo/chamar/pecas
 app.MapExemplo();
 app.MapIntegracao();   // bônus: chamadas a outros módulos (INTEGRACAO.md)
 
