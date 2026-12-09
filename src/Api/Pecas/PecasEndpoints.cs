@@ -3,7 +3,7 @@
 //
 //   GET  /api/pecas?busca=&categoria=&veiculoId=&estoqueBaixo=&pagina=1&tamanho=20
 //   GET  /api/pecas/{id}                 detalhe + veículos compatíveis
-//   POST /api/pecas  ·  PUT /api/pecas/{id}
+//   POST /api/pecas  ·  PUT /api/pecas/{id}   (PUT sem "quantidade" mantém o estoque)
 //   POST /api/pecas/{id}/baixa {quantidade}   409 se não houver estoque
 //   GET  /api/pecas/estoque-baixo        quantidade < estoque_minimo
 //   GET  /api/pecas/categorias           para o filtro da tela
@@ -110,12 +110,15 @@ public static class PecasEndpoints
             try
             {
                 await using var conexao = await db.OpenConnectionAsync();
+                // quantidade ausente = mantém a atual. Assim editar preço/nome não desfaz
+                // uma baixa feita enquanto o formulário estava aberto (ex.: Orçamentos aprovando).
                 var peca = await conexao.QuerySingleOrDefaultAsync<Peca>(
                     "update pecas as p set codigo = @Codigo, nome = @Nome, categoria = @Categoria, marca = @Marca, " +
-                    "preco_custo = @PrecoCusto, preco_venda = @PrecoVenda, quantidade = @Quantidade, estoque_minimo = @EstoqueMinimo " +
+                    "preco_custo = @PrecoCusto, preco_venda = @PrecoVenda, " +
+                    "quantidade = coalesce(@Quantidade, p.quantidade), estoque_minimo = @EstoqueMinimo " +
                     $"where p.id = @id returning {Colunas}",
                     new { id, dados.Codigo, dados.Nome, dados.Categoria, dados.Marca,
-                          dados.PrecoCusto, dados.PrecoVenda, dados.Quantidade, dados.EstoqueMinimo });
+                          dados.PrecoCusto, dados.PrecoVenda, req.Quantidade, dados.EstoqueMinimo });
                 if (peca is null) return Results.NotFound();
                 log.LogInformation("Peça {PecaId} alterada: {Codigo}", peca.Id, peca.Codigo);
                 return Results.Ok(peca);

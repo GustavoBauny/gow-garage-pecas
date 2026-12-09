@@ -21,6 +21,7 @@ $('nova').hidden = !podeGravar
 const estado = { pagina: 1, total: 0 }
 let pecasDaPagina = []
 let editandoId = null
+let quantidadeCarregada = null // para não reenviar um estoque velho (ver salvar)
 
 // ---------------------------------------------------------------- filtros
 async function carregarFiltros() {
@@ -148,6 +149,7 @@ async function abrirEditor(id) {
     const p = await api(`api/pecas/${id}`)
     if (!podeGravar) $('editor-titulo').textContent = 'Peça'
     for (const c of CAMPOS) form.elements[c].value = p[c] ?? ''
+    quantidadeCarregada = form.elements.quantidade.value
     $('compativeis').innerHTML = `
       <span class="gg-rotulo">Serve em ${p.veiculos.length} veículo(s)</span>
       <p class="gg-texto-suave">${p.veiculos.length
@@ -177,6 +179,9 @@ async function salvar(evento) {
     quantidade: numero('quantidade'),
     estoqueMinimo: numero('estoqueMinimo'),
   }
+  // Editando sem mexer na quantidade: não envia (a API mantém a atual). Se o Orçamentos
+  // deu baixa enquanto o formulário estava aberto, a baixa não é desfeita.
+  if (editandoId && form.elements.quantidade.value === quantidadeCarregada) corpo.quantidade = null
 
   $('salvar').disabled = true
   try {
